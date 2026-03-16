@@ -1,6 +1,6 @@
 # FocusFlow — Smart Study Planner
 
-A simple, beginner-friendly web app that helps students organize their study schedule for exams. Built with **HTML**, **CSS**, and **vanilla JavaScript**—no frameworks or databases. All data is stored in the browser using **localStorage**.
+A simple, beginner-friendly web app that helps students organize their study schedule for exams. Built with **HTML**, **CSS**, and **vanilla JavaScript**. All data is stored in the browser using **localStorage**.
 
 ---
 
