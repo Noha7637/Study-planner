@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusFlow — Smart Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        var t = localStorage.getItem("focusflow_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+  </head>
+  <body class="page-landing">
+    <nav class="nav-main">
+      <a href="index.html" class="nav-brand">FocusFlow</a>
+      <div class="nav-links" id="nav-links">
+        <a href="login.html">Log in</a>
+        <a href="signup.html" class="btn btn-outline">Get Started</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <h1 class="hero-title">FocusFlow — Smart Study Planner</h1>
+        <p class="hero-tagline">Plan smarter. Study better. Achieve more.</p>
+        <a href="signup.html" class="btn btn-hero">Start Planning</a>
+      </section>
+
+      <!-- Features -->
+      <section class="section features" id="features">
+        <h2 class="section-title">Why FocusFlow?</h2>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📚</div>
+            <h3>Smart Study Planning</h3>
+            <p>
+              Add subjects and exam dates. We build a personalized plan that
+              prioritizes by urgency and difficulty.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3>Progress Tracking</h3>
+            <p>
+              See total hours, completed sessions, and a clear progress bar so
+              you know exactly where you stand.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⏱️</div>
+            <h3>Pomodoro Study Timer</h3>
+            <p>
+              25-minute focus blocks with 5-minute breaks. Stay in the zone and
+              mark sessions done when you finish.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⚠️</div>
+            <h3>Exam Risk Predictor</h3>
+            <p>
+              Get a simple risk level per subject and tips to stay on track
+              before exam day.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <h3>Add your subjects and exam dates</h3>
+            <p>
+              Enter each subject, when the exam is, and how hard it is. Set how
+              many hours per day you can study.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <h3>Generate a personalized study plan</h3>
+            <p>
+              One click creates a day-by-day schedule that gives more time to
+              harder and sooner exams.
+            </p>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <h3>Track your progress and stay consistent</h3>
+            <p>
+              Mark sessions done, build study streaks, and use the timer to keep
+              focus.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="section benefits">
+        <h2 class="section-title">Benefits for Students</h2>
+        <ul class="benefits-list">
+          <li>
+            <strong>Better time management</strong> — Your study time is spread
+            across subjects so nothing is left to the last minute.
+          </li>
+          <li>
+            <strong>Reduced exam stress</strong> — A clear plan and risk
+            indicators help you feel in control.
+          </li>
+          <li>
+            <strong>Improved consistency</strong> — Streaks and progress
+            tracking keep you motivated day after day.
+          </li>
+        </ul>
+        <a href="signup.html" class="btn btn-accent">Get Started Free</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-brand">FocusFlow</p>
+        <p class="footer-desc">
+          Smart Study Planner — plan smarter, study better.
+        </p>
+        <nav class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Log in</a>
+          <a href="signup.html">Sign up</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+      (function () {
+        if (window.FocusFlowAuth && window.FocusFlowAuth.getCurrentUser()) {
+          var links = document.getElementById("nav-links");
+          if (links) {
+            Array.from(links.children).forEach(function (c) {
+              if (c.id !== "theme-toggle") c.remove();
+            });
+            var dash = document.createElement("a");
+            dash.href = "dashboard.html";
+            dash.className = "btn btn-outline";
+            dash.textContent = "Dashboard";
+            links.appendChild(dash);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

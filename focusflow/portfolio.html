@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Portfolio specific styles */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Navigation */
+        .portfolio-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            background: transparent;
+            color: #FBBF24;
+            border: 2px solid rgba(251, 191, 36, 0.3);
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: "Dancing Script", cursive;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            color: #000;
+            border-color: #FBBF24;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+        }
+        
+        /* Home Section */
+        .home-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 50%, #292524 100%);
+        }
+        
+        .home-section h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 25%, #FCD34D 50%, #FBBF24 75%, #F59E0B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: none;
+            animation: gradient-shift 3s ease infinite, title-glow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(251, 191, 36, 0.4));
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        
+        @keyframes title-glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.4)) drop-shadow(0 0 40px rgba(251, 191, 36, 0.2)); }
+            50% { filter: drop-shadow(0 0 40px rgba(251, 191, 36, 0.6)) drop-shadow(0 0 80px rgba(251, 191, 36, 0.4)); }
+        }
+        
+        .home-section p {
+            font-size: 1.5rem;
+            color: #A8A29E;
+            max-width: 600px;
+            animation: fade-in-up 1s ease 0.5s both;
+        }
+        
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cta-btn {
+            margin-top: 2.5rem;
+            padding: 1.2rem 3.5rem;
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            background-size: 200% 200%;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 20px rgba(251, 191, 36, 0.4),
+                0 0 0 2px rgba(251, 191, 36, 0.2);
+            animation: button-pulse 2s ease-in-out infinite, gradient-rotate 4s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes button-pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(251, 191, 36, 0.4), 0 0 0 2px rgba(251, 191, 36, 0.2); }
+            50% { box-shadow: 0 8px 30px rgba(251, 191, 36, 0.6), 0 0 0 4px rgba(251, 191, 36, 0.3), 0 0 30px rgba(251, 191, 36, 0.3); }
+        }
+        
+        @keyframes gradient-rotate {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Shimmer effect on button */
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 
+                0 12px 40px rgba(251, 191, 36, 0.5),
+                0 0 0 3px rgba(251, 191, 36, 0.4),
+                0 0 50px rgba(251, 191, 36, 0.3);
+        }
+        
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 10px 40px rgba(251, 191, 36, 0.3);
+        }
+        
+        /* Projects Section - Creative & Breathtaking */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .project-card {
+            background: linear-gradient(145deg, #1A1A1A 0%, rgba(251, 191, 36, 0.08) 100%);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: project-float 7s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(251, 191, 36, 0.1);
+        }
+        
+        /* Staggered floating animation */
+        .project-card:nth-child(1) { animation-delay: 0s; }
+        .project-card:nth-child(2) { animation-delay: 1s; }
+        .project-card:nth-child(3) { animation-delay: 2s; }
+        .project-card:nth-child(4) { animation-delay: 0.5s; }
+        .project-card:nth-child(5) { animation-delay: 1.5s; }
+        .project-card:nth-child(6) { animation-delay: 2.5s; }
+        
+        @keyframes project-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(0.5deg); }
+            50% { transform: translateY(-5px) rotate(-0.3deg); }
+            75% { transform: translateY(-12px) rotate(0.3deg); }
+        }
+        
+        /* Animated gradient background */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+            animation: gradient-pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes gradient-pulse {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            50% { transform: translate(-10%, -10%) scale(1.1); opacity: 0.6; }
+        }
+        
+        /* Shimmer effect on hover */
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        
+        .project-card:hover::after {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.05) rotate(0deg);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(251, 191, 36, 0.3),
+                0 0 0 1px rgba(251, 191, 36, 0.4);
+            border-color: rgba(251, 191, 36, 0.5);
+            animation-play-state: paused;
+        }
+        
+        .project-card:hover h3 {
+            color: #FCD34D;
+            text-shadow: 0 0 20px rgba(252, 211, 77, 0.6);
+            transform: translateX(8px);
+            transition: all 0.3s ease;
+        }
+        
+        .project-card h3 {
+            color: #FBBF24;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        /* Skills Section - Creative & Animated */
+        .skills-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .skill-item {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .skill-name {
+            color: #FBBF24;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+        }
+        
+        .skill-bar {
+            height: 16px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(251, 191, 36, 0.1);
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #F59E0B 0%, #FBBF24 50%, #FCD34D 100%);
+            background-size: 200% 100%;
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: skill-gradient 3s ease infinite;
+            box-shadow: 
+                0 0 10px rgba(251, 191, 36, 0.5),
+                0 0 20px rgba(251, 191, 36, 0.3);
+        }
+        
+        @keyframes skill-gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Animated shimmer on skill bar */
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: skill-shimmer 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes skill-shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .skill-item:hover .skill-bar {
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.5),
+                0 0 15px rgba(251, 191, 36, 0.3);
+        }
+        
+        .skill-item:hover .skill-progress {
+            box-shadow: 
+                0 0 20px rgba(251, 191, 36, 0.7),
+                0 0 40px rgba(251, 191, 36, 0.4);
+            filter: brightness(1.2);
+        }
+        
+        /* Services Section - Creative & Breathtaking */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: linear-gradient(145deg, #1A1A1A 0%, rgba(251, 191, 36, 0.1) 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: service-float 6s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(251, 191, 36, 0.1);
+        }
+        
+        /* Staggered animation delays */
+        .service-card:nth-child(1) { animation-delay: 0s; }
+        .service-card:nth-child(2) { animation-delay: 0.7s; }
+        .service-card:nth-child(3) { animation-delay: 1.4s; }
+        .service-card:nth-child(4) { animation-delay: 2.1s; }
+        
+        @keyframes service-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-8px) rotate(0.3deg); }
+            66% { transform: translateY(-4px) rotate(-0.2deg); }
+        }
+        
+        /* Pulsing glow background */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+            animation: service-glow 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes service-glow {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        /* Shimmer effect */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s ease;
+            pointer-events: none;
+        }
+        
+        .service-card:hover::after {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.08) rotate(0deg);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(251, 191, 36, 0.35),
+                0 0 0 1px rgba(251, 191, 36, 0.4);
+            border-color: rgba(251, 191, 36, 0.5);
+            animation-play-state: paused;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.3) rotate(15deg);
+            filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.6));
+        }
+        
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.3));
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card h3 {
+            color: #FBBF24;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card:hover h3 {
+            color: #FCD34D;
+            text-shadow: 0 0 25px rgba(252, 211, 77, 0.6);
+            transform: translateY(-3px);
+        }
+        
+        .service-card p {
+            color: #A8A29E;
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card:hover p {
+            color: #FFFBEB;
+        }
+        
+        /* Testimonials Section - Creative & Breathtaking */
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background: linear-gradient(145deg, #1A1A1A 0%, rgba(251, 191, 36, 0.08) 100%);
+            padding: 2.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #FBBF24;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: testimonial-float 8s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(251, 191, 36, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Staggered delays */
+        .testimonial:nth-child(1) { animation-delay: 0s; }
+        .testimonial:nth-child(2) { animation-delay: 1.5s; }
+        .testimonial:nth-child(3) { animation-delay: 3s; }
+        
+        @keyframes testimonial-float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-6px) translateX(2px); }
+            50% { transform: translateY(-3px) translateX(-1px); }
+            75% { transform: translateY(-8px) translateX(1px); }
+        }
+        
+        /* Glowing border animation */
+        .testimonial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, transparent, rgba(251, 191, 36, 0.3), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            animation: border-rotate 4s linear infinite;
+        }
+        
+        @keyframes border-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .testimonial:hover::before {
+            opacity: 1;
+        }
+        
+        /* Quote icon */
+        .testimonial::after {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 4rem;
+            color: rgba(251, 191, 36, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial:hover::after {
+            color: rgba(251, 191, 36, 0.4);
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(251, 191, 36, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-color: rgba(251, 191, 36, 0.5);
+            animation-play-state: paused;
+        }
+        
+        .testimonial p {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #FFFBEB;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial:hover p {
+            color: #FFFFFF;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        
+        .testimonial-author {
+            color: #FBBF24;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .testimonial-author::before {
+            content: '—';
+            color: rgba(251, 191, 36, 0.5);
+        }
+        
+        .testimonial:hover .testimonial-author {
+            color: #FCD34D;
+            text-shadow: 0 0 15px rgba(252, 211, 77, 0.5);
+            transform: translateX(10px);
+        }
+        
+        /* Contact Section */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #FBBF24;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: #1A1A1A;
+            border: 2px solid rgba(251, 191, 36, 0.2);
+            border-radius: 10px;
+            color: #FFFBEB;
+            font-family: inherit;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FBBF24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+        }
+        
+        /* Footer */
+        .portfolio-footer {
+            background: #000;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        .portfolio-footer p {
+            color: #A8A29E;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links a {
+            color: #FBBF24;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            transform: scale(1.2);
+            color: #FCD34D;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: #FBBF24;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-nav {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+            
+            .nav-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .home-section h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <!-- Navigation -->
+    <nav class="portfolio-nav">
+        <button class="nav-btn active" onclick="showSection('home')">Home</button>
+        <button class="nav-btn" onclick="showSection('about')">About</button>
+        <button class="nav-btn" onclick="showSection('projects')">Projects</button>
+        <button class="nav-btn" onclick="showSection('skills')">Skills</button>
+        <button class="nav-btn" onclick="showSection('services')">Services</button>
+        <button class="nav-btn" onclick="showSection('testimonials')">Testimonials</button>
+        <button class="nav-btn" onclick="showSection('contact')">Contact</button>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section home-section active">
+        <h1>Welcome to My Portfolio</h1>
+        <p>I'm a creative developer who loves building beautiful, interactive websites and applications that make a difference.</p>
+        <button class="cta-btn" onclick="showSection('projects')">View My Work</button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="page-section">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="profile-img">👨‍💻</div>
+            <div>
+                <h3 style="color: #FBBF24; font-size: 2rem; margin-bottom: 1rem;">Hello! I'm a Passionate Developer</h3>
+                <p style="color: #A8A29E; font-size: 1.2rem; line-height: 1.8;">
+                    With over 5 years of experience in web development, I specialize in creating stunning, user-friendly websites and applications. 
+                    I love combining creativity with technical skills to bring ideas to life. When I'm not coding, you'll find me exploring new 
+                    technologies, contributing to open-source projects, or enjoying a good cup of coffee.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="page-section">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>🛒 E-Commerce Platform</h3>
+                <p style="color: #A8A29E;">A full-stack online shopping platform with real-time inventory, payment integration, and admin dashboard.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">React, Node.js, MongoDB</p>
+            </div>
+            <div class="project-card">
+                <h3>📱 Task Manager App</h3>
+                <p style="color: #A8A29E;">A productivity app with drag-and-drop task management, team collaboration, and progress tracking.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">Vue.js, Firebase, Tailwind</p>
+            </div>
+            <div class="project-card">
+                <h3>🎨 Portfolio Generator</h3>
+                <p style="color: #A8A29E;">An AI-powered tool that helps developers create stunning portfolios in minutes.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">Next.js, OpenAI API, Prisma</p>
+            </div>
+            <div class="project-card">
+                <h3>🏥 Health Tracker</h3>
+                <p style="color: #A8A29E;">A wellness app that tracks fitness goals, nutrition, and mental health with beautiful visualizations.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">React Native, GraphQL, D3.js</p>
+            </div>
+            <div class="project-card">
+                <h3>📚 Learning Platform</h3>
+                <p style="color: #A8A29E;">An interactive e-learning platform with video courses, quizzes, and progress certificates.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">Angular, Django, PostgreSQL</p>
+            </div>
+            <div class="project-card">
+                <h3>🎵 Music Streamer</h3>
+                <p style="color: #A8A29E;">A music streaming service with playlist creation, recommendations, and social sharing.</p>
+                <p style="color: #FBBF24; margin-top: 1rem;">Swift, Kotlin, AWS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="page-section">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-item">
+                <div class="skill-name">JavaScript / TypeScript</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">React / Next.js</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Node.js / Express</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Python / Django</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">CSS / Tailwind / SCSS</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">Database (SQL / NoSQL)</div>
+                <div class="skill-bar"><div class="skill-progress" style="width: 78%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="page-section">
+        <h2 class="section-title">Services I Offer</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3 style="color: #FBBF24; font-size: 1.5rem; margin-bottom: 1rem;">Web Design</h3>
+                <p style="color: #A8A29E;">Beautiful, responsive designs that capture your brand's essence and delight users.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3 style="color: #FBBF24; font-size: 1.5rem; margin-bottom: 1rem;">Web Development</h3>
+                <p style="color: #A8A29E;">Full-stack development with modern technologies and best practices.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3 style="color: #FBBF24; font-size: 1.5rem; margin-bottom: 1rem;">Mobile Apps</h3>
+                <p style="color: #A8A29E;">Cross-platform mobile applications that work seamlessly on iOS and Android.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3 style="color: #FBBF24; font-size: 1.5rem; margin-bottom: 1rem;">Performance</h3>
+                <p style="color: #A8A29E;">Optimization services to make your website lightning fast and SEO-friendly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="page-section">
+        <h2 class="section-title">What Clients Say</h2>
+        <div class="testimonials-container">
+            <div class="testimonial">
+                <p>"Absolutely fantastic work! The attention to detail and creativity exceeded all my expectations. My website has never looked better!"</p>
+                <div class="testimonial-author">- Sarah Johnson, CEO at TechStart</div>
+            </div>
+            <div class="testimonial">
+                <p>"Professional, timely, and incredibly talented. This developer transformed my outdated site into a modern masterpiece. Highly recommend!"</p>
+                <div class="testimonial-author">- Michael Chen, Founder of AppWorks</div>
+            </div>
+            <div class="testimonial">
+                <p>"The best investment I've made for my business. The new website increased our conversions by 150%. Simply amazing work!"</p>
+                <div class="testimonial-author">- Emily Rodriguez, Marketing Director</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="page-section">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-form">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button class="submit-btn">Send Message</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="portfolio-footer">
+        <div class="social-links">
+            <a href="#">📧</a>
+            <a href="#">💼</a>
+            <a href="#">🐦</a>
+            <a href="#">📸</a>
+            <a href="#">🐙</a>
+        </div>
+        <p>Made with 💛 and lots of ☕ | © 2024 My Portfolio</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active button
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>

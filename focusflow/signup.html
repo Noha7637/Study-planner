@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — FocusFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function(){ var t = localStorage.getItem('focusflow_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t); })();
+  </script>
+</head>
+<body class="page-auth">
+  <nav class="nav-main">
+    <a href="index.html" class="nav-brand">FocusFlow</a>
+    <div class="nav-links">
+      <a href="login.html">Log in</a>
+    </div>
+  </nav>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <h1>Create account</h1>
+      <p class="auth-subtitle">Sign up to start planning your study schedule.</p>
+
+      <div id="signup-error" class="auth-error" role="alert" hidden></div>
+
+      <form id="signup-form" class="auth-form">
+        <div class="form-row">
+          <label for="signup-name">Name</label>
+          <input type="text" id="signup-name" required placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" required placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" required placeholder="••••••••" autocomplete="new-password" minlength="6">
+        </div>
+        <button type="submit" class="btn btn-accent btn-block">Sign up</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+  <script>
+    (function() {
+      if (window.FocusFlowAuth && window.FocusFlowAuth.getCurrentUser()) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      var form = document.getElementById('signup-form');
+      var errorEl = document.getElementById('signup-error');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        errorEl.hidden = true;
+        var name = document.getElementById('signup-name').value.trim();
+        var email = document.getElementById('signup-email').value.trim();
+        var password = document.getElementById('signup-password').value;
+        if (password.length < 6) {
+          errorEl.textContent = 'Password must be at least 6 characters.';
+          errorEl.hidden = false;
+          return;
+        }
+        var result = window.FocusFlowAuth.signup(name, email, password);
+        if (result.success) {
+          window.location.href = 'dashboard.html';
+        } else {
+          errorEl.textContent = result.message || 'Could not create account.';
+          errorEl.hidden = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
